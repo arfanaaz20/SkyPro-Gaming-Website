@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup | SKYPRO Gaming</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css"/>
+
+  <style>
+    /* ===== PASSWORD FIELD FIX ===== */
+    .password-box {
+      position: relative;
+    }
+
+    .password-box .left-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #008cff;
+      font-size: 20px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .password-box input {
+      padding-left: 50px !important;
+      padding-right: 50px !important;
+    }
+
+    .password-box .eye-icon {
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #008cff;
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 10;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-box .eye-icon:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== BACKGROUND ===== -->
+<div class="bg-animation">
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+</div>
+
+<!-- ===== SIGNUP ===== -->
+<section class="auth-page">
+  <div class="auth-box">
+
+    <!-- LOGO -->
+    <div class="auth-logo">
+      <a href="index.html">
+        <img src="sky pro copy.png" alt="logo">
+      </a>
+    </div>
+
+    <span class="small-text">JOIN SKYPRO</span>
+
+    <h1>CREATE <span>ACCOUNT</span></h1>
+
+    <!-- FORM -->
+    <form id="signupForm">
+
+      <!-- NAME -->
+      <div class="auth-input">
+        <i class="ti ti-user"></i>
+        <input type="text" id="fullName" placeholder="Full Name" required>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="auth-input">
+        <i class="ti ti-mail"></i>
+        <input type="email" id="signupEmail" placeholder="Email Address" required>
+      </div>
+
+      <!-- PHONE -->
+      <div class="auth-input phone-box">
+        <input id="phone" type="tel" placeholder="Phone Number" required>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="auth-input password-box">
+        <i class="ti ti-lock left-icon"></i>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <i class="ti ti-eye eye-icon" id="toggleSignupPassword"></i>
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="auth-input password-box">
+        <i class="ti ti-lock-check left-icon"></i>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <i class="ti ti-eye eye-icon" id="toggleConfirmPassword"></i>
+      </div>
+
+      <!-- TERMS -->
+      <div class="auth-options">
+        <label>
+          <input type="checkbox" required>
+          I agree to Terms &amp; Conditions
+        </label>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" class="auth-btn">CREATE ACCOUNT</button>
+
+      <!-- LOGIN LINK -->
+      <p class="auth-switch">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<!-- PHONE INPUT JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+
+<script>
+
+/* ===== PHONE INPUT INIT ===== */
+const phoneInput = document.querySelector("#phone");
+window.intlTelInput(phoneInput, {
+  initialCountry: "auto",
+  separateDialCode: true,
+  nationalMode: false,
+  autoPlaceholder: "aggressive",
+  formatOnDisplay: true,
+  preferredCountries: ["in", "us", "gb", "pk", "ae", "ca", "au"],
+  geoIpLookup: function(callback) {
+    fetch("https://ipapi.co/json")
+      .then(res => res.json())
+      .then(data => callback(data.country_code))
+      .catch(() => callback("in"));
+  },
+  utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+});
+
+/* ===== PASSWORD SHOW / HIDE — Field 1 ===== */
+const signupPasswordInput  = document.getElementById("signupPassword");
+const toggleSignupPassword = document.getElementById("toggleSignupPassword");
+
+toggleSignupPassword.addEventListener("click", () => {
+  const isPassword = signupPasswordInput.getAttribute("type") === "password";
+  signupPasswordInput.setAttribute("type", isPassword ? "text" : "password");
+  toggleSignupPassword.classList.toggle("ti-eye");
+  toggleSignupPassword.classList.toggle("ti-eye-off");
+});
+
+/* ===== PASSWORD SHOW / HIDE — Field 2 ===== */
+const confirmPasswordInput  = document.getElementById("confirmPassword");
+const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+
+toggleConfirmPassword.addEventListener("click", () => {
+  const isPassword = confirmPasswordInput.getAttribute("type") === "password";
+  confirmPasswordInput.setAttribute("type", isPassword ? "text" : "password");
+  toggleConfirmPassword.classList.toggle("ti-eye");
+  toggleConfirmPassword.classList.toggle("ti-eye-off");
+});
+
+/* ===== CANVAS PARTICLE BACKGROUND ===== */
+const canvas = document.getElementById("bgCanvas");
+const ctx    = canvas.getContext("2d");
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resizeCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+document.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x       = Math.random() * canvas.width;
+    this.y       = Math.random() * canvas.height;
+    this.size    = Math.random() * 1.8 + 0.3;
+    this.speedX  = (Math.random() - 0.5) * 0.5;
+    this.speedY  = (Math.random() - 0.5) * 0.5;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.color   = Math.random() > 0.6
+      ? `rgba(0, 140, 255, ${this.opacity})`
+      : `rgba(157, 77, 255, ${this.opacity * 0.7})`;
+    this.life    = 0;
+    this.maxLife = Math.random() * 300 + 200;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life++;
+    const dx = this.x - mouseX;
+    const dy = this.y - mouseY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 120) { this.x += (dx / dist) * 0.8; this.y += (dy / dist) * 0.8; }
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height || this.life > this.maxLife) { this.reset(); }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 140; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ===== SIGNUP SAVE USER ===== */
+const signupForm = document.getElementById("signupForm");
+
+signupForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (signupPasswordInput.value !== confirmPasswordInput.value) {
+    alert("Passwords do not match");
+    return;
+  }
+
+  const user = {
+    name:     document.getElementById("fullName").value,
+    email:    document.getElementById("signupEmail").value,
+    phone:    document.getElementById("phone").value,
+    password: signupPasswordInput.value
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+  alert("Signup Successful");
+  window.location.href = "login.html";
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Welcome | SKYPRO</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#020817;
+  overflow:hidden;
+}
+
+.bg-animation{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+}
+
+#bgCanvas{
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+.bg-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+  linear-gradient(rgba(0,140,255,0.08) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,140,255,0.08) 1px, transparent 1px);
+  background-size:70px 70px;
+}
+
+.bg-gradient-overlay{
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at top left, rgba(128,0,255,0.25), transparent 35%),
+  radial-gradient(circle at bottom right, rgba(0,140,255,0.20), transparent 35%);
+}
+
+.welcome-wrapper{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+  position:relative;
+  z-index:2;
+}
+
+.welcome-card{
+  width:100%;
+  max-width:340px;
+  background:rgba(10,15,30,0.96);
+  border:1px solid rgba(0,140,255,0.15);
+  border-radius:28px;
+  padding:58px 20px 20px;
+  text-align:center;
+  backdrop-filter:blur(16px);
+  box-shadow:0 0 50px rgba(0,140,255,0.15);
+  position:relative;
+}
+
+.profile-img{
+  position:absolute;
+  top:-42px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.profile-img img{
+  width:84px;
+  height:84px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #081224;
+  background:#081224;
+}
+
+.welcome-card h1{
+  font-size:36px;
+  color:#008cff;
+  margin-bottom:8px;
+  font-weight:800;
+}
+
+.welcome-card h1 span{
+  color:#ffffff;
+}
+
+.welcome-text{
+  color:#b7c7e3;
+  font-size:16px;
+  margin-bottom:20px;
+  font-weight:500;
+}
+
+/* TABLE */
+.user-table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(0,140,255,0.12);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.user-table tr{
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.user-table tr:last-child{
+  border-bottom:none;
+}
+
+.user-table td{
+  padding:10px 14px;
+  font-size:13px;
+  text-align:left;
+  vertical-align:middle;
+}
+
+.user-table td:first-child{
+  color:#008cff;
+  font-weight:600;
+  font-size:12px;
+  width:38%;
+  border-right:1px solid rgba(0,140,255,0.1);
+  white-space:nowrap;
+}
+
+.user-table td:last-child{
+  color:#ffffff;
+  font-weight:500;
+  word-break:break-all;
+}
+
+.letsgo-btn{
+  width:100%;
+  margin-top:18px;
+  border:none;
+  padding:13px;
+  border-radius:12px;
+  background:linear-gradient(135deg, #008cff, #0055cc);
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.letsgo-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,140,255,0.35);
+}
+
+@media(max-width:600px){
+  .welcome-card{
+    padding:68px 16px 20px;
+  }
+  .welcome-card h1{
+    font-size:28px;
+  }
+}
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="bg-animation">
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="welcome-wrapper">
+
+  <div class="welcome-card">
+
+    <div class="profile-img">
+      <img src="sky pro copy.png" alt="logo">
+    </div>
+
+    <h1>Welcome, <span id="userName"></span></h1>
+
+    <p class="welcome-text">Welcome To SKYPRO Gaming 🚀</p>
+
+    <table class="user-table">
+      <tr>
+        <td>Name</td>
+        <td id="showName"></td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td id="showEmail"></td>
+      </tr>
+      <tr>
+        <td>Phone</td>
+        <td id="showPhone"></td>
+      </tr>
+      <tr>
+        <td>Password</td>
+        <td>••••••••</td>
+      </tr>
+    </table>
+
+    <button class="letsgo-btn" onclick="goWebsite()">LET'S GO!</button>
+
+  </div>
+
+</div>
+
+<script>
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+console.log(user);
+
+if(user){
+  document.getElementById("userName").innerText  = user.name;
+  document.getElementById("showName").innerText  = user.name;
+  document.getElementById("showEmail").innerText = user.email;
+  document.getElementById("showPhone").innerText = user.phone;
+}
+
+function goWebsite(){
+  window.location.href = "index.html";
+}
+
+const canvas = document.getElementById("bgCanvas");
+const ctx    = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas(){
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+class Particle{
+  constructor(){ this.reset(); }
+  reset(){
+    this.x      = Math.random() * canvas.width;
+    this.y      = Math.random() * canvas.height;
+    this.size   = Math.random() * 2;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = (Math.random() - 0.5) * 0.5;
+  }
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if(this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height){ this.reset(); }
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,140,255,0.7)";
+    ctx.fill();
+  }
+}
+
+for(let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animateParticles(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+</script>
+
+</body>
+</html>

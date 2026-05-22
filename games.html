@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Games | SKYPRO Gaming</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- TABLER ICONS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
+</head>
+
+<body>
+
+<!-- ===== BACKGROUND ===== -->
+<div class="bg-animation">
+
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="bg-gradient-overlay"></div>
+
+  <div class="bg-grid"></div>
+
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+
+  <nav class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <a href="index.html"
+  style="
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  ">
+
+      <img
+      src="sky pro copy.png"
+      alt="SkyPro Logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      </a>
+
+      <div class="logo-text-fallback" style="display:none;">
+        SKYPRO
+      </div>
+
+    </div>
+
+    <!-- NAV LINKS -->
+    <ul class="nav-links" id="navLinks">
+
+      <li><a href="index.html">Home</a></li>
+
+      <li><a href="games.html" style="color:#008cff;">Games</a></li>
+
+      <li><a href="about.html">About</a></li>
+
+      <li><a href="contact.html">Contact</a></li>
+
+    </ul>
+
+    <!-- BUTTONS -->
+    <div class="nav-buttons">
+
+      <button class="music-btn" id="musicToggle" title="Toggle Music">
+        <i class="ti ti-volume" id="musicIcon"></i>
+      </button>
+
+      <a href="login.html" class="login-btn">
+        Login
+      </a>
+
+      <a href="signup.html" class="signup-btn">
+        Sign Up
+      </a>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div class="menu-btn" id="menuBtn">
+      <i class="ti ti-menu-2"></i>
+    </div>
+
+  </nav>
+
+</header>
+
+<!-- ===== GAMES SECTION ===== -->
+<section class="featured-games-section"
+style="
+padding:50px 8% 100px;
+position:relative;
+z-index:2;
+">
+
+  <!-- TITLE -->
+  <div class="section-title"
+  style="
+  text-align:center;
+  margin-bottom:60px;
+  ">
+
+    <span
+    style="
+    color:#008cff;
+    letter-spacing:2px;
+    font-size:14px;
+    ">
+    TOP GAMES
+    </span>
+
+    <h2
+    style="
+    color:white;
+    font-size:65px;
+    margin-top:15px;
+    font-family:'Orbitron',sans-serif;
+    ">
+    FEATURED <span style="color:#008cff;">GAMES</span>
+    </h2>
+
+  </div>
+
+  <!-- GAMES GRID -->
+  <div
+  style="
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+  ">
+
+    <!-- GAME 1 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#1</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>Valorant</h3>
+
+        <div class="game-meta">
+          <span>FPS Shooter</span>
+          <span>⭐ 4.9</span>
+        </div>
+
+        <div class="players-online">
+          1.2M Players Online
+        </div>
+
+        <button>Play Now</button>
+
+      </div>
+
+    </div>
+
+    <!-- GAME 2 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#2</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>Fortnite</h3>
+
+        <div class="game-meta">
+          <span>Battle Royale</span>
+          <span>⭐ 4.8</span>
+        </div>
+
+        <div class="players-online">
+          980K Players Online
+        </div>
+
+        <button>Play Now</button>
+
+      </div>
+
+    </div>
+
+    <!-- GAME 3 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#3</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>Call Of Duty</h3>
+
+        <div class="game-meta">
+          <span>Battle Royale</span>
+          <span>⭐ 4.7</span>
+        </div>
+
+        <div class="players-online">
+          870K Players Online
+        </div>
+
+        <button>Play Now</button>
+
+      </div>
+
+    </div>
+
+    <!-- GAME 4 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#4</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>PUBG</h3>
+
+        <div class="game-meta">
+          <span>Survival</span>
+          <span>⭐ 4.7</span>
+        </div>
+
+        <div class="players-online">
+          760K Players Online
+        </div>
+
+        <button>Play Now</button>
+
+      </div>
+
+    </div>
+
+    <!-- GAME 5 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#5</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>Cyberpunk</h3>
+
+        <div class="game-meta">
+          <span>Adventure</span>
+          <span>⭐ 4.6</span>
+        </div>
+
+        <div class="players-online">
+          620K Players Online
+        </div>
+
+        <button>Play Now</button>
+
+      </div>
+
+    </div>
+
+    <!-- GAME 6 -->
+    <div class="featured-game-card"
+    style="
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    background:rgba(11,16,32,0.92);
+    border:1px solid rgba(255,255,255,0.06);
+    ">
+
+      <div class="game-rank">#6</div>
+
+      <img
+      src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=1200&auto=format&fit=crop"
+      style="
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      ">
+
+      <div class="featured-game-overlay"></div>
+
+      <div class="featured-game-info">
+
+        <h3>GTA 6</h3>
+
+        <div class="game-meta">
+          <span>Open World</span>
+          <span>⭐ 5.0</span>
+        </div>
+
+        <div class="players-online">
+          2.4M Wishlist
+        </div>
+
+        <button>Explore</button>
+
+      </div>
+
+    </div>
+
+<!-- GAME 7 -->
+<div class="featured-game-card"
+style="
+position:relative;
+overflow:hidden;
+border-radius:24px;
+background:rgba(11,16,32,0.92);
+border:1px solid rgba(255,255,255,0.06);
+">
+
+  <div class="game-rank">#7</div>
+
+  <img
+  src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop"
+  style="
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  ">
+
+  <div class="featured-game-overlay"></div>
+
+  <div class="featured-game-info">
+
+    <h3>Minecraft</h3>
+
+    <div class="game-meta">
+      <span>Sandbox</span>
+      <span>⭐ 4.9</span>
+    </div>
+
+    <div class="players-online">
+      3.1M Players Online
+    </div>
+
+    <button>Play Now</button>
+
+  </div>
+
+</div>
+
+<!-- GAME 8 -->
+<div class="featured-game-card"
+style="
+position:relative;
+overflow:hidden;
+border-radius:24px;
+background:rgba(11,16,32,0.92);
+border:1px solid rgba(255,255,255,0.06);
+">
+
+  <div class="game-rank">#8</div>
+
+  <img
+  src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop"
+  style="
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  ">
+
+  <div class="featured-game-overlay"></div>
+
+  <div class="featured-game-info">
+
+    <h3>Apex Legends</h3>
+
+    <div class="game-meta">
+      <span>Battle Royale</span>
+      <span>⭐ 4.8</span>
+    </div>
+
+    <div class="players-online">
+      850K Players Online
+    </div>
+
+    <button>Play Now</button>
+
+  </div>
+
+</div>
+
+<!-- GAME 9 -->
+<div class="featured-game-card"
+style="
+position:relative;
+overflow:hidden;
+border-radius:24px;
+background:rgba(11,16,32,0.92);
+border:1px solid rgba(255,255,255,0.06);
+">
+
+  <div class="game-rank">#9</div>
+
+  <img
+  src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop"
+  style="
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  ">
+
+  <div class="featured-game-overlay"></div>
+
+  <div class="featured-game-info">
+
+    <h3>EA FC 26</h3>
+
+    <div class="game-meta">
+      <span>Football</span>
+      <span>⭐ 4.7</span>
+    </div>
+
+    <div class="players-online">
+      1.4M Players Online
+    </div>
+
+    <button>Play Now</button>
+
+  </div>
+
+</div>
+
+
+  </div>
+
+</section>
+
+<!-- ===== SCRIPT ===== -->
+<script src="script.js"></script>
+
+</body>
+</html>

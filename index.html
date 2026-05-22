@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYPRO Gaming</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <!-- AOS Library -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+</head>
+<body>
+
+<!-- ===== CURSOR GLOW ===== -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===== ANIMATED BACKGROUND ===== -->
+<div class="bg-animation">
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+  <div class="bubbles-layer" id="bubblesLayer"></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+        <a href="index.html"
+  style="
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  ">
+      <img src="sky pro copy.png" alt="SkyPro Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"> </a>
+      <div class="logo-text-fallback" style="display:none;">SKYPRO</div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="games.html">Games</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+    <div class="nav-buttons">
+      <button class="music-btn" id="musicToggle" title="Toggle Music">
+        <i class="ti ti-volume" id="musicIcon"></i>
+      </button>
+        <a href="login.html" class="login-btn">
+    Login
+  </a>
+        <a href="signup.html" class="signup-btn">
+    Sign Up
+  </a>
+    </div>
+    <!-- <div class="menu-btn" id="menuBtn"><i class="ti ti-menu-2"></i></div> -->
+  </nav>
+</header>
+
+<!-- Hidden audio element -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <!-- Video Background -->
+  <div class="hero-video-bg">
+    <video autoplay muted loop playsinline id="heroVideo">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="small-text">NEXT GENERATION GAMING</span>
+    <h1>PLAY <br><span>BEYOND.</span></h1>
+    <p>Your ultimate destination for the latest games, tournaments, esports battles and gaming community.</p>
+
+    <!-- Hero Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hstat-num">2M+</span>
+        <span class="hstat-label">Active Players</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hstat-num">500+</span>
+        <span class="hstat-label">Daily Tournaments</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hstat-num">120+</span>
+        <span class="hstat-label">Live Streams</span>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#" class="primary-btn">
+        <i class="ti ti-device-gamepad-2"></i> Explore Games
+      </a>
+      <a href="#" class="secondary-btn">
+        <i class="ti ti-users"></i> Join Community
+      </a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-glow"></div>
+    <div class="hero-img-border"></div>
+    <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop" alt="Gaming">
+  </div>
+</section>
+
+<!-- ===== FEATURED GAMES ===== -->
+<section class="games-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>TOP GAMES</span>
+    <h2>FEATURED <span>GAMES</span></h2>
+  </div>
+  <div class="games-grid">
+    <div class="game-card" data-aos="fade-up" data-aos-delay="0">
+      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="Valorant">
+      <div class="game-card-overlay"></div>
+      <div class="game-info">
+        <h3>Valorant</h3>
+        <p>FPS Shooter</p>
+      </div>
+    </div>
+    <div class="game-card" data-aos="fade-up" data-aos-delay="100">
+      <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop" alt="Cyberpunk">
+      <div class="game-card-overlay"></div>
+      <div class="game-info">
+        <h3>Cyberpunk</h3>
+        <p>Adventure</p>
+      </div>
+    </div>
+    <div class="game-card" data-aos="fade-up" data-aos-delay="200">
+      <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop" alt="Call Of Duty">
+      <div class="game-card-overlay"></div>
+      <div class="game-info">
+        <h3>Call Of Duty</h3>
+        <p>Battle Royale</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POPULAR CATEGORIES ===== -->
+<section class="categories-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>BROWSE BY GENRE</span>
+    <h2>POPULAR <span>CATEGORIES</span></h2>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="0">
+      <div class="cat-glow"></div>
+      <div class="cat-icon"><i class="ti ti-crosshair"></i></div>
+      <h3>FPS</h3>
+      <p>First Person Shooter</p>
+    </div>
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="80">
+      <div class="cat-glow" style="background:radial-gradient(circle, rgba(255,80,80,0.15), transparent 70%)"></div>
+      <div class="cat-icon" style="color:#ff5050"><i class="ti ti-parachute"></i></div>
+      <h3>Battle Royale</h3>
+      <p>Last Man Standing</p>
+    </div>
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="160">
+      <div class="cat-glow" style="background:radial-gradient(circle, rgba(255,200,0,0.15), transparent 70%)"></div>
+      <div class="cat-icon" style="color:#ffc800"><i class="ti ti-steering-wheel"></i></div>
+      <h3>Racing</h3>
+      <p>Speed & Precision</p>
+    </div>
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="240">
+      <div class="cat-glow" style="background:radial-gradient(circle, rgba(150,0,255,0.15), transparent 70%)"></div>
+      <div class="cat-icon" style="color:#9600ff"><i class="ti ti-ghost-2"></i></div>
+      <h3>Horror</h3>
+      <p>Face Your Fears</p>
+    </div>
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="320">
+      <div class="cat-glow" style="background:radial-gradient(circle, rgba(0,200,100,0.15), transparent 70%)"></div>
+      <div class="cat-icon" style="color:#00c864"><i class="ti ti-world"></i></div>
+      <h3>Open World</h3>
+      <p>Explore Everything</p>
+    </div>
+    <div class="category-card" data-aos="zoom-in" data-aos-delay="400">
+      <div class="cat-glow" style="background:radial-gradient(circle, rgba(255,140,0,0.15), transparent 70%)"></div>
+      <div class="cat-icon" style="color:#ff8c00"><i class="ti ti-ball-football"></i></div>
+      <h3>Sports</h3>
+      <p>Virtual Athletics</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE STREAMING ===== -->
+<section class="live-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>STREAMING NOW</span>
+    <h2>LIVE <span>STREAMS</span></h2>
+  </div>
+  <div class="live-grid">
+    <div class="live-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="live-thumb">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Stream">
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+        <div class="viewer-count"><i class="ti ti-eye"></i> 12.4K</div>
+        <div class="live-overlay"></div>
+      </div>
+      <div class="live-info">
+        <div class="streamer-avatar">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Streamer">
+        </div>
+        <div class="live-meta">
+          <h4>ShadowX Gaming</h4>
+          <p>Valorant Ranked</p>
+        </div>
+        <a href="#" class="watch-btn"><i class="ti ti-player-play"></i> Watch</a>
+      </div>
+    </div>
+
+    <div class="live-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="live-thumb">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" alt="Stream">
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+        <div class="viewer-count"><i class="ti ti-eye"></i> 8.7K</div>
+        <div class="live-overlay"></div>
+      </div>
+      <div class="live-info">
+        <div class="streamer-avatar">
+          <img src="https://i.pravatar.cc/100?img=15" alt="Streamer">
+        </div>
+        <div class="live-meta">
+          <h4>DarkKnight Pro</h4>
+          <p>Fortnite World Cup</p>
+        </div>
+        <a href="#" class="watch-btn"><i class="ti ti-player-play"></i> Watch</a>
+      </div>
+    </div>
+
+    <div class="live-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="live-thumb">
+        <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800&auto=format&fit=crop" alt="Stream">
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+        <div class="viewer-count"><i class="ti ti-eye"></i> 5.2K</div>
+        <div class="live-overlay"></div>
+      </div>
+      <div class="live-info">
+        <div class="streamer-avatar">
+          <img src="https://i.pravatar.cc/100?img=20" alt="Streamer">
+        </div>
+        <div class="live-meta">
+          <h4>NeonBlade</h4>
+          <p>PUBG Championship</p>
+        </div>
+        <a href="#" class="watch-btn"><i class="ti ti-player-play"></i> Watch</a>
+      </div>
+    </div>
+
+    <div class="live-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="live-thumb">
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=800&auto=format&fit=crop" alt="Stream">
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+        <div class="viewer-count"><i class="ti ti-eye"></i> 3.1K</div>
+        <div class="live-overlay"></div>
+      </div>
+      <div class="live-info">
+        <div class="streamer-avatar">
+          <img src="https://i.pravatar.cc/100?img=33" alt="Streamer">
+        </div>
+        <div class="live-meta">
+          <h4>CyberWolf</h4>
+          <p>COD Warzone Solo</p>
+        </div>
+        <a href="#" class="watch-btn"><i class="ti ti-player-play"></i> Watch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED TOURNAMENTS (with countdown) ===== -->
+<section class="tournament-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>ESPORTS EVENTS</span>
+    <h2>FEATURED <span>TOURNAMENTS</span></h2>
+  </div>
+
+  <div class="tournament-grid">
+    <div class="tournament-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="tournament-image">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" alt="Tournament">
+        <div class="tournament-tag">League</div>
+      </div>
+      <div class="tournament-content">
+        <h3>Winter 2026 Tournament</h3>
+        <p>Compete with top players in this winter season featured championship.</p>
+        <!-- Countdown -->
+        <div class="countdown-timer" data-end="2026-06-15T18:00:00">
+          <div class="ct-label">Starts In:</div>
+          <div class="ct-boxes">
+            <div class="ct-box"><span class="ct-num" data-d>00</span><span class="ct-unit">D</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-h>00</span><span class="ct-unit">H</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-m>00</span><span class="ct-unit">M</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-s>00</span><span class="ct-unit">S</span></div>
+          </div>
+        </div>
+        <div class="tournament-bottom">
+          <div class="prize-box"><i class="ti ti-trophy"></i> $12,500 Prize</div>
+          <button><i class="ti ti-sword"></i> Join Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tournament-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="tournament-image">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="Tournament">
+        <div class="tournament-tag">Valorant</div>
+      </div>
+      <div class="tournament-content">
+        <h3>Valorant Pro Series</h3>
+        <p>Online contest is coming soon. Be sure to join the top fights.</p>
+        <div class="countdown-timer" data-end="2026-07-01T12:00:00">
+          <div class="ct-label">Starts In:</div>
+          <div class="ct-boxes">
+            <div class="ct-box"><span class="ct-num" data-d>00</span><span class="ct-unit">D</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-h>00</span><span class="ct-unit">H</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-m>00</span><span class="ct-unit">M</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-s>00</span><span class="ct-unit">S</span></div>
+          </div>
+        </div>
+        <div class="tournament-bottom">
+          <div class="prize-box"><i class="ti ti-trophy"></i> $10,000 Prize</div>
+          <button><i class="ti ti-sword"></i> Join Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tournament-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="tournament-image">
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=1200&auto=format&fit=crop" alt="Tournament">
+        <div class="tournament-tag">Fortnite</div>
+      </div>
+      <div class="tournament-content">
+        <h3>Fortnite Epic Challenge</h3>
+        <p>The incredible challenge awaits you in this epic Fortnite showdown.</p>
+        <div class="countdown-timer" data-end="2026-07-20T09:00:00">
+          <div class="ct-label">Starts In:</div>
+          <div class="ct-boxes">
+            <div class="ct-box"><span class="ct-num" data-d>00</span><span class="ct-unit">D</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-h>00</span><span class="ct-unit">H</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-m>00</span><span class="ct-unit">M</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-s>00</span><span class="ct-unit">S</span></div>
+          </div>
+        </div>
+        <div class="tournament-bottom">
+          <div class="prize-box"><i class="ti ti-trophy"></i> $13,500 Prize</div>
+          <button><i class="ti ti-sword"></i> Join Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tournament-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="tournament-image">
+        <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop" alt="Tournament">
+        <div class="tournament-tag">PUBG</div>
+      </div>
+      <div class="tournament-content">
+        <h3>Gun &amp; Glory Championship</h3>
+        <p>Prepare yourself for intense PUBG battles in this glory championship.</p>
+        <div class="countdown-timer" data-end="2026-08-05T15:00:00">
+          <div class="ct-label">Starts In:</div>
+          <div class="ct-boxes">
+            <div class="ct-box"><span class="ct-num" data-d>00</span><span class="ct-unit">D</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-h>00</span><span class="ct-unit">H</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-m>00</span><span class="ct-unit">M</span></div>
+            <div class="ct-sep">:</div>
+            <div class="ct-box"><span class="ct-num" data-s>00</span><span class="ct-unit">S</span></div>
+          </div>
+        </div>
+        <div class="tournament-bottom">
+          <div class="prize-box"><i class="ti ti-trophy"></i> $11,000 Prize</div>
+          <button><i class="ti ti-sword"></i> Join Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERBOARD ===== -->
+<section class="leaderboard-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>TOP PLAYERS</span>
+    <h2>GLOBAL <span>LEADERBOARD</span></h2>
+  </div>
+  <div class="leaderboard-wrapper" data-aos="fade-up" data-aos-delay="100">
+    <div class="lb-tabs">
+      <button class="lb-tab active" data-tab="weekly">Weekly</button>
+      <button class="lb-tab" data-tab="monthly">Monthly</button>
+      <button class="lb-tab" data-tab="alltime">All Time</button>
+    </div>
+    <div class="lb-table">
+      <div class="lb-header">
+        <span>Rank</span>
+        <span>Player</span>
+        <span>Game</span>
+        <span>Wins</span>
+        <span>Earnings</span>
+      </div>
+      <div class="lb-row lb-gold" data-aos="slide-right" data-aos-delay="50">
+        <span class="rank-badge gold"><i class="ti ti-crown"></i> 1</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Player">
+          <div>
+            <strong>ShadowX</strong>
+            <small>Pro League</small>
+          </div>
+        </div>
+        <span class="lb-game val-tag">Valorant</span>
+        <span class="lb-wins">248</span>
+        <span class="lb-earn">$25,000</span>
+      </div>
+      <div class="lb-row lb-silver" data-aos="slide-right" data-aos-delay="100">
+        <span class="rank-badge silver"><i class="ti ti-medal"></i> 2</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=15" alt="Player">
+          <div>
+            <strong>DarkKnight</strong>
+            <small>Elite Member</small>
+          </div>
+        </div>
+        <span class="lb-game fort-tag">Fortnite</span>
+        <span class="lb-wins">192</span>
+        <span class="lb-earn">$18,000</span>
+      </div>
+      <div class="lb-row lb-bronze" data-aos="slide-right" data-aos-delay="150">
+        <span class="rank-badge bronze"><i class="ti ti-medal-2"></i> 3</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=20" alt="Player">
+          <div>
+            <strong>NeonBlade</strong>
+            <small>Rising Star</small>
+          </div>
+        </div>
+        <span class="lb-game pubg-tag">PUBG</span>
+        <span class="lb-wins">176</span>
+        <span class="lb-earn">$14,500</span>
+      </div>
+      <div class="lb-row" data-aos="slide-right" data-aos-delay="200">
+        <span class="rank-badge normal">4</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=33" alt="Player">
+          <div>
+            <strong>CyberWolf</strong>
+            <small>Standard</small>
+          </div>
+        </div>
+        <span class="lb-game cod-tag">COD</span>
+        <span class="lb-wins">154</span>
+        <span class="lb-earn">$10,200</span>
+      </div>
+      <div class="lb-row" data-aos="slide-right" data-aos-delay="250">
+        <span class="rank-badge normal">5</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=40" alt="Player">
+          <div>
+            <strong>PhantomX</strong>
+            <small>Standard</small>
+          </div>
+        </div>
+        <span class="lb-game val-tag">Valorant</span>
+        <span class="lb-wins">138</span>
+        <span class="lb-earn">$8,750</span>
+      </div>
+      <div class="lb-row" data-aos="slide-right" data-aos-delay="300">
+        <span class="rank-badge normal">6</span>
+        <div class="lb-player">
+          <img src="https://i.pravatar.cc/100?img=47" alt="Player">
+          <div>
+            <strong>StrikeZero</strong>
+            <small>Standard</small>
+          </div>
+        </div>
+        <span class="lb-game fort-tag">Fortnite</span>
+        <span class="lb-wins">121</span>
+        <span class="lb-earn">$7,000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EARN SECTION ===== -->
+<section class="earn-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>EARN MONEY</span>
+    <h2>HOW TO <span>EARN</span></h2>
+  </div>
+  <div class="earn-grid">
+    <div class="earn-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="earn-card-glow"></div>
+      <div class="icon"><i class="ti ti-trophy"></i></div>
+      <h3>Tournaments</h3>
+      <p>Participate in esports tournaments and win real cash rewards.</p>
+    </div>
+    <div class="earn-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="earn-card-glow"></div>
+      <div class="icon"><i class="ti ti-video"></i></div>
+      <h3>Streaming</h3>
+      <p>Stream gameplay online and earn through audience support.</p>
+    </div>
+    <div class="earn-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="earn-card-glow"></div>
+      <div class="icon"><i class="ti ti-coin"></i></div>
+      <h3>Daily Rewards</h3>
+      <p>Complete gaming tasks and collect premium daily rewards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GAMING NEWS ===== -->
+<section class="news-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>LATEST UPDATES</span>
+    <h2>GAMING <span>NEWS</span></h2>
+  </div>
+  <div class="news-grid">
+    <div class="news-card news-featured" data-aos="fade-right">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=900&auto=format&fit=crop" alt="News">
+      <div class="news-overlay"></div>
+      <div class="news-content">
+        <span class="news-tag">HOT</span>
+        <h3>GTA 6 Release Date Officially Confirmed for 2026</h3>
+        <p>Rockstar Games has finally announced the official release date for the most anticipated game of the decade.</p>
+        <div class="news-meta">
+          <span><i class="ti ti-clock"></i> 2 hours ago</span>
+          <a href="#" class="read-more">Read More <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="news-small-grid">
+      <div class="news-card news-small" data-aos="fade-left" data-aos-delay="50">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600&auto=format&fit=crop" alt="News">
+        <div class="news-overlay"></div>
+        <div class="news-content">
+          <span class="news-tag val-news">VALORANT</span>
+          <h3>Valorant Episode 9 Act II Patch Notes Released</h3>
+          <div class="news-meta">
+            <span><i class="ti ti-clock"></i> 5 hours ago</span>
+            <a href="#" class="read-more">Read More <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="news-card news-small" data-aos="fade-left" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=600&auto=format&fit=crop" alt="News">
+        <div class="news-overlay"></div>
+        <div class="news-content">
+          <span class="news-tag fort-news">FORTNITE</span>
+          <h3>Fortnite Chapter 6 New Season Event Live Now</h3>
+          <div class="news-meta">
+            <span><i class="ti ti-clock"></i> 1 day ago</span>
+            <a href="#" class="read-more">Read More <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="news-card news-small" data-aos="fade-left" data-aos-delay="150">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" alt="News">
+        <div class="news-overlay"></div>
+        <div class="news-content">
+          <span class="news-tag cod-news">COD</span>
+          <h3>COD World Championship 2026 Prize Pool Revealed</h3>
+          <div class="news-meta">
+            <span><i class="ti ti-clock"></i> 2 days ago</span>
+            <a href="#" class="read-more">Read More <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section-wrapper">
+  <div class="stats-section">
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="0">
+      <h2>10K+</h2>
+      <p>Games</p>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+      <h2>2M+</h2>
+      <p>Players</p>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+      <h2>500+</h2>
+      <p>Tournaments</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GAMING STORE ===== -->
+<!-- <section class="store-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>GEAR UP</span>
+    <h2>GAMING <span>STORE</span></h2>
+  </div>
+  <div class="store-grid">
+    <div class="store-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="store-img-wrap">
+        <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=600&auto=format&fit=crop" alt="Headset">
+        <div class="store-badge">NEW</div>
+      </div>
+      <div class="store-info">
+        <h4>Pro Gaming Headset</h4>
+        <div class="store-price">
+          <span class="price-new">$89.99</span>
+          <span class="price-old">$119.99</span>
+        </div>
+        <button class="add-cart-btn"><i class="ti ti-shopping-cart"></i> Add to Cart</button>
+      </div>
+    </div>
+    <div class="store-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="store-img-wrap">
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=600&auto=format&fit=crop" alt="Mouse">
+        <div class="store-badge sale">SALE</div>
+      </div>
+      <div class="store-info">
+        <h4>RGB Gaming Mouse</h4>
+        <div class="store-price">
+          <span class="price-new">$49.99</span>
+          <span class="price-old">$74.99</span>
+        </div>
+        <button class="add-cart-btn"><i class="ti ti-shopping-cart"></i> Add to Cart</button>
+      </div>
+    </div>
+    <div class="store-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="store-img-wrap">
+        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=600&auto=format&fit=crop" alt="Keyboard">
+      </div>
+      <div class="store-info">
+        <h4>Mech RGB Keyboard</h4>
+        <div class="store-price">
+          <span class="price-new">$129.99</span>
+          <span class="price-old">$169.99</span>
+        </div>
+        <button class="add-cart-btn"><i class="ti ti-shopping-cart"></i> Add to Cart</button>
+      </div>
+    </div>
+    <div class="store-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="store-img-wrap">
+        <img src="https://images.unsplash.com/photo-1593640408182-31c228814cfd?q=80&w=600&auto=format&fit=crop" alt="Controller">
+        <div class="store-badge hot">HOT</div>
+      </div>
+      <div class="store-info">
+        <h4>Pro Controller Bundle</h4>
+        <div class="store-price">
+          <span class="price-new">$59.99</span>
+          <span class="price-old">$89.99</span>
+        </div>
+        <button class="add-cart-btn"><i class="ti ti-shopping-cart"></i> Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="section-title" data-aos="fade-up">
+    <span>COMMUNITY LOVE</span>
+    <h2>PLAYER <span>REVIEWS</span></h2>
+  </div>
+  <div class="testimonials-slider-wrap" data-aos="fade-up" data-aos-delay="100">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Best gaming platform I've ever used. The tournaments are legit and payouts are super fast!"</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Author">
+          <div>
+            <strong>ShadowX</strong>
+            <small>Pro Valorant Player</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"SKYPRO totally changed how I experience esports. The live streams and leaderboards are 🔥"</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/100?img=15" alt="Author">
+          <div>
+            <strong>DarkKnight</strong>
+            <small>Fortnite Champion</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p>"The daily rewards system keeps me coming back every single day. Amazing UX and design!"</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/100?img=20" alt="Author">
+          <div>
+            <strong>NeonBlade</strong>
+            <small>PUBG Player</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Joined my first tournament here and won $500 on my first week. Absolutely unreal platform!"</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/100?img=33" alt="Author">
+          <div>
+            <strong>CyberWolf</strong>
+            <small>COD Warzone Pro</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Streaming on SKYPRO gave my channel exposure I never imagined. Community is so supportive."</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/100?img=40" alt="Author">
+          <div>
+            <strong>PhantomX</strong>
+            <small>Content Creator</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- ===== SPONSORS ===== -->
+<section class="sponsors-section" data-aos="fade-up">
+  <div class="section-title">
+    <span>TRUSTED BY</span>
+    <h2>OUR <span>SPONSORS</span></h2>
+  </div>
+  <div class="sponsors-grid">
+    <div class="sponsor-card">
+      <div class="sponsor-logo">RAZER</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo">NVIDIA</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo">ASUS ROG</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo">LOGITECH</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo">CORSAIR</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo">HyperX</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOWNLOAD APP ===== -->
+<section class="app-section">
+  <div class="app-content" data-aos="fade-right">
+    <span class="small-text">MOBILE GAMING</span>
+    <h2>DOWNLOAD THE <span>APP</span></h2>
+    <p>Take SKYPRO Gaming wherever you go. Join tournaments, watch streams, and track your rank — all from your phone.</p>
+    <div class="app-buttons">
+      <a href="#" class="app-btn">
+        <i class="ti ti-brand-google-play"></i>
+        <div>
+          <small>Get it on</small>
+          <strong>Google Play</strong>
+        </div>
+      </a>
+      <a href="#" class="app-btn">
+        <i class="ti ti-brand-apple"></i>
+        <div>
+          <small>Download on the</small>
+          <strong>App Store</strong>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="app-mockup" data-aos="fade-left" data-aos-delay="100">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-screen-content">
+          <div class="ps-header">
+            <div class="ps-logo">SKYPRO</div>
+            <div class="ps-notif"><i class="ti ti-bell"></i></div>
+          </div>
+          <div class="ps-banner">
+            <div class="ps-live-badge"><span class="live-dot"></span>LIVE</div>
+            <p>12K Watching</p>
+          </div>
+          <div class="ps-stats-row">
+            <div class="ps-stat"><strong>2M+</strong><small>Players</small></div>
+            <div class="ps-stat"><strong>#1</strong><small>Rank</small></div>
+            <div class="ps-stat"><strong>$25K</strong><small>Earned</small></div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-tag">TOURNAMENT</div>
+            <p>Winter Championship 2026</p>
+            <span>$12,500 Prize</span>
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-tag" style="background:#b040ff">LIVE</div>
+            <p>ShadowX Gaming Stream</p>
+            <span>8.7K Viewers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-glow"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="gaming-footer">
+  <div class="footer-container">
+    <div class="footer-box">
+      <img src="sky pro copy.png" alt="logo" class="footer-logo" onerror="this.style.display='none'">
+      <p>Your ultimate gaming destination for esports, tournaments, and gaming community.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+        <a href="#" aria-label="Dribbble"><i class="ti ti-brand-dribbble"></i></a>
+        <a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+        <a href="#" aria-label="Twitter"><i class="ti ti-brand-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-box">
+      <h2>CONTACT</h2>
+      <div class="footer-contact">
+        <h4><i class="ti ti-map-pin"></i> Location:</h4>
+        <p>136 Harding Ave Wheeling,<br>West Virginia</p>
+        <h4><i class="ti ti-phone"></i> Phone:</h4>
+        <p>00 (62) 632 867 4497</p>
+      </div>
+    </div>
+    <div class="footer-box">
+      <h2>TODAY'S WINNERS</h2>
+      <div class="winner-grid">
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=1" alt="Winner 1"></div>
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=2" alt="Winner 2"></div>
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=3" alt="Winner 3"></div>
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=4" alt="Winner 4"></div>
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=5" alt="Winner 5"></div>
+        <div class="winner-card"><img src="https://i.pravatar.cc/100?img=6" alt="Winner 6"></div>
+      </div>
+    </div>
+    <div class="footer-box">
+      <h2>CONTENT</h2>
+      <ul class="footer-links">
+        <li><a href="#"><i class="ti ti-chevron-right"></i> Copywriting</a></li>
+        <li><a href="#"><i class="ti ti-chevron-right"></i> Social Media</a></li>
+        <li><a href="#"><i class="ti ti-chevron-right"></i> Interactive Media</a></li>
+        <li><a href="#"><i class="ti ti-chevron-right"></i> Motion Design</a></li>
+        <li><a href="#"><i class="ti ti-chevron-right"></i> Illustration</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SKYPRO MADE WITH <i class="ti ti-heart-filled" style="color:#b040ff;"></i></p>
+    <div class="footer-policy">
+      <a href="#">TERMS &amp; CONDITIONS</a>
+      <span>|</span>
+      <a href="#">PRIVACY POLICY</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CHATBOT WIDGET ===== -->
+<div class="chatbot-widget" id="chatbotWidget">
+  <div class="chatbot-bubble" id="chatbotBubble">
+    <i class="ti ti-headset"></i>
+    <span class="chat-pulse"></span>
+  </div>
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="ti ti-robot"></i></div>
+        <div>
+          <strong>SKYPRO Support</strong>
+          <small><span class="online-dot"></span> Online</small>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot-msg">
+        <span>👾 Hey Gamer! Welcome to SKYPRO. How can I help you today?</span>
+      </div>
+      <div class="chat-quick-btns">
+        <button class="cq-btn" onclick="sendQuick('Join a Tournament')">Join Tournament</button>
+        <button class="cq-btn" onclick="sendQuick('View Leaderboard')">Leaderboard</button>
+        <button class="cq-btn" onclick="sendQuick('Earn Rewards')">Earn Rewards</button>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message..." />
+      <button id="chatSend"><i class="ti ti-send"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | SKYPRO Gaming</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
+  <style>
+    /* ===== PASSWORD FIELD FIX ===== */
+    .password-box {
+      position: relative;
+    }
+
+    .password-box .lock-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #008cff;
+      font-size: 20px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .password-box input {
+      padding-left: 50px !important;
+      padding-right: 50
+      
+      
+      px !important;
+    }
+
+    .password-box .eye-icon {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #008cff;
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 10;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-box .eye-icon:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== BACKGROUND ===== -->
+<div class="bg-animation">
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<section class="auth-page">
+  <div class="auth-box">
+
+    <!-- LOGO -->
+    <div class="auth-logo">
+      <a href="index.html">
+        <img src="sky pro copy.png" alt="logo">
+      </a>
+    </div>
+
+    <span class="small-text">WELCOME BACK</span>
+
+    <h1>LOGIN <span>ACCOUNT</span></h1>
+
+    <!-- FORM -->
+    <form id="loginForm">
+
+      <!-- EMAIL -->
+      <div class="auth-input">
+        <i class="ti ti-mail"></i>
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="auth-input password-box">
+        <i class="ti ti-lock lock-icon"></i>
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="ti ti-eye eye-icon" id="togglePassword"></i>
+      </div>
+
+      <!-- OPTIONS -->
+      <div class="auth-options">
+        <label>
+          <input type="checkbox" id="rememberMe">
+          Remember Me
+        </label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" class="auth-btn">LOGIN NOW</button>
+
+      <!-- DIVIDER -->
+      <div class="auth-divider"><span>OR</span></div>
+
+      <!-- SOCIAL LOGIN -->
+      <div class="social-login">
+        <button type="button">
+          <i class="ti ti-brand-google"></i> Google
+        </button>
+        <button type="button">
+          <i class="ti ti-brand-discord"></i> Discord
+        </button>
+      </div>
+
+      <!-- SIGNUP LINK -->
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<script>
+
+/* ===== PASSWORD SHOW / HIDE ===== */
+const passwordInput  = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+  const isPassword = passwordInput.getAttribute("type") === "password";
+  passwordInput.setAttribute("type", isPassword ? "text" : "password");
+  togglePassword.classList.toggle("ti-eye");
+  togglePassword.classList.toggle("ti-eye-off");
+});
+
+/* ===== REMEMBER ME — LOAD ===== */
+const loginForm  = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const rememberMe = document.getElementById("rememberMe");
+
+window.addEventListener("load", () => {
+  const savedEmail    = localStorage.getItem("skyproEmail");
+  const savedPassword = localStorage.getItem("skyproPassword");
+  if (savedEmail && savedPassword) {
+    emailInput.value    = savedEmail;
+    passwordInput.value = savedPassword;
+    rememberMe.checked  = true;
+  }
+});
+
+/* ===== LOGIN SYSTEM ===== */
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const savedUser     = JSON.parse(localStorage.getItem("user"));
+  const enteredEmail  = emailInput.value;
+  const enteredPass   = passwordInput.value;
+
+  if (savedUser && savedUser.email === enteredEmail && savedUser.password === enteredPass) {
+    if (rememberMe.checked) {
+      localStorage.setItem("skyproEmail",    enteredEmail);
+      localStorage.setItem("skyproPassword", enteredPass);
+    } else {
+      localStorage.removeItem("skyproEmail");
+      localStorage.removeItem("skyproPassword");
+    }
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "welcome.html";
+  } else {
+    alert("Wrong Email or Password");
+  }
+});
+
+/* ===== CANVAS PARTICLE BACKGROUND ===== */
+const canvas = document.getElementById("bgCanvas");
+const ctx    = canvas.getContext("2d");
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resizeCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+document.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x       = Math.random() * canvas.width;
+    this.y       = Math.random() * canvas.height;
+    this.size    = Math.random() * 1.8 + 0.3;
+    this.speedX  = (Math.random() - 0.5) * 0.5;
+    this.speedY  = (Math.random() - 0.5) * 0.5;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.color   = Math.random() > 0.6
+      ? `rgba(0, 140, 255, ${this.opacity})`
+      : `rgba(157, 77, 255, ${this.opacity * 0.7})`;
+    this.life    = 0;
+    this.maxLife = Math.random() * 300 + 200;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life++;
+    const dx = this.x - mouseX;
+    const dy = this.y - mouseY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 120) { this.x += (dx / dist) * 0.8; this.y += (dy / dist) * 0.8; }
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height || this.life > this.maxLife) { this.reset(); }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 140; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+</script>
+</body>
+</html>
